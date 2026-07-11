@@ -16,7 +16,9 @@ const calculateAnalytics = async (channelId) => {
 
   return {
     avgViews: Math.round(avgViews),
-    engagementRate: Number(engagementRate.toFixed(2))
+    engagementRate: Number(engagementRate.toFixed(2)),
+    totalLikes,
+    totalComments
   };
 };
 
@@ -87,12 +89,14 @@ exports.compareChannels = async (req, res) => {
     channelA: {
         title: chA.title,
         subscribers: chA.subscribers,
+        totalVideos: chA.totalVideos,
         ...analyticsA,
         score: Math.round(scoreA)
     },
     channelB: {
         title: chB.title,
         subscribers: chB.subscribers,
+        totalVideos: chB.totalVideos,
         ...analyticsB,
         score: Math.round(scoreB)
     },
