@@ -19,6 +19,9 @@ const parseDuration = (isoDuration) => {
 };
 
 exports.analyzeChannel = async (req, res) => {
+
+  console.log("🔍 Analyze request received from authenticated User ID:", req.user.sub);
+
   try {
     const { channelInput } = req.body;
 
